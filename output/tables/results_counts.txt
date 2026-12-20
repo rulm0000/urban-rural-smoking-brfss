@@ -7,8 +7,8 @@ Model 2: significant 39/43; rural higher 39 (OR 1.13-1.84); rural lower 0 [none]
 Model 2 after FDR adjustment (BH-adjusted p-value < .05): significant 39/43; rural higher 39 (OR 1.13-1.84); rural lower 0; no longer significant: none
 Model 2 after FDR adjustment, out of 43: rural higher 39/43 (90.7%; OR 1.13-1.84); rural lower 0 (none); not significant 4/43 (9.3%)
 Model 3a: significant 20/43; rural higher 19 (OR 1.10-1.48); rural lower 1 [Wyoming 0.89]
-Model 3a after FDR adjustment (BH-adjusted p-value < .05): significant 18/43; rural higher 17 (OR 1.16-1.48); rural lower 1; no longer significant: North Dakota (P .023, BH-adjusted p .052), South Carolina (P .036, BH-adjusted p .078)
-Model 3a after FDR adjustment, out of 43: rural higher 17/43 (39.5%; OR 1.16-1.48); rural lower 1 (Wyoming: OR 0.89, 95% CI (0.80, 0.98), BH-adjusted p .034); not significant 25/43 (58.1%)
+Model 3a after FDR adjustment (BH-adjusted p-value < .05): significant 18/43; rural higher 17 (OR 1.16-1.48); rural lower 1; no longer significant: North Dakota (P .023, BH-adjusted p .052), South Carolina (P .035, BH-adjusted p .076)
+Model 3a after FDR adjustment, out of 43: rural higher 17/43 (39.5%; OR 1.16-1.48); rural lower 1 (Wyoming: OR 0.89, 95% CI (0.80, 0.98), BH-adjusted p .033); not significant 25/43 (58.1%)
 Interaction P < .05: 10/43: Arkansas, Kansas, Kentucky, Maine, Missouri, Montana, Nebraska, Oregon, Washington, West Virginia
 Interaction BH-adjusted p-value < .05: 6/43: Arkansas, Kansas, Montana, Nebraska, Washington, West Virginia
 Interaction after FDR adjustment, out of 43: significant (BH-adjusted p-value < .05; Table 2 rows and Fig 2 panels) 6/43 (14.0%); not significant (BH-adjusted p-value >= .05) 37/43 (86.0%)

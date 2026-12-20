@@ -46,7 +46,7 @@ run;
 proc surveylogistic data=d;
     class &COV / param=GLM;
     model currentsmoker (event='1') = URRU year_centered rural_x_year &COV / xconv=1e-8 maxiter=100;
-    weight _LLCPWT; strata _STSTR; cluster _PSU;
+    weight _LLCPWT; strata year_centered _STSTR; cluster _PSU;
     ods output ParameterEstimates=pe1 FitStatistics=fit1;
 run;
 
@@ -55,7 +55,7 @@ proc surveylogistic data=d;
     class &COV / param=GLM;
     model currentsmoker (event='1') = URRU year_centered year_sq rural_x_year rural_x_yearsq &COV
                                       / xconv=1e-8 maxiter=100;
-    weight _LLCPWT; strata _STSTR; cluster _PSU;
+    weight _LLCPWT; strata year_centered _STSTR; cluster _PSU;
     quad_joint:  test year_sq = 0, rural_x_yearsq = 0;
     quad_gap:    test rural_x_yearsq = 0;
     ods output ParameterEstimates=pe2 FitStatistics=fit2 TestStmts=test2;
@@ -65,7 +65,7 @@ run;
 proc surveylogistic data=d;
     class URRU (ref='0') year (ref='2018') &COV / param=GLM;
     model currentsmoker (event='1') = URRU year URRU*year &COV / xconv=1e-8 maxiter=100;
-    weight _LLCPWT; strata _STSTR; cluster _PSU;
+    weight _LLCPWT; strata year_centered _STSTR; cluster _PSU;
     ods output ParameterEstimates=pe3 FitStatistics=fit3 Type3=type3_3;
 run;
 

@@ -19,7 +19,8 @@ The same derivation is applied to every survey year:
   year_centered  survey year - 2020, assigned per file. The interview year (IYEAR) is not used
                  because interviews for a survey year can continue into the next calendar year.
 
-Models use _LLCPWT, _STSTR and _PSU exactly as provided by CDC.
+The file keeps _LLCPWT, _STSTR and _PSU exactly as provided by CDC. The state models define
+strata as survey year by _STSTR, because BRFSS reuses _STSTR codes across years.
 """
 import hashlib
 import lzma

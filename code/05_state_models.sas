@@ -3,8 +3,10 @@
   The paper reports the state models. The nationwide fit (State_Code 0) is not reported:
   every nationwide result comes from the GEE models of step 6.
 
-  Design: BRFSS final weight (_LLCPWT), stratum (_STSTR) and primary sampling unit (_PSU),
-  Taylor-series linearization (PROC SURVEYLOGISTIC).
+  Design: BRFSS final weight (_LLCPWT), stratum and primary sampling unit (_PSU),
+  Taylor-series linearization (PROC SURVEYLOGISTIC). BRFSS reuses _STSTR codes across survey
+  years, so strata are defined by survey year and _STSTR together (STRATA year_centered _STSTR).
+  _PSU already includes the survey year, so it is unique across years.
 
     Model 1   urban-rural status + survey year
     Model 2   Model 1 + age, sex, race/ethnicity
@@ -61,7 +63,7 @@ run;
         %if &ent ne 0 %then %do; where _STATE = &ent; %end;
         class URRU (ref='0') &cls / param=GLM;
         model currentsmoker (event='1') = &model / xconv=1e-8 maxiter=100;
-        weight _LLCPWT; strata _STSTR; cluster _PSU;
+        weight _LLCPWT; strata year_centered _STSTR; cluster _PSU;
         %if &slopes %then %do;
             /* Annual change in the log odds for urban (URRU=0) and rural (URRU=1) residents.
                Column order of year_centered*URRU: with PARAM=GLM, REF='0' puts level 0 at

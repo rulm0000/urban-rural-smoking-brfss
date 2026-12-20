@@ -18,7 +18,8 @@
 *   - Nationwide panel: like every nationwide result, it comes from the survey-weighted
 *     GEE model clustered by state (06b_nationwide_gee.do, which uses the same margins
 *     command as below); its rows are copied from fig2_nationwide_gee.csv.
-*   - State panels: survey design svyset _psu [pweight=_llcpwt], strata(_ststr).
+*   - State panels: survey design svyset _psu [pweight=_llcpwt], strata(strata_yr), where
+*     strata_yr is survey year by _ststr (BRFSS reuses _ststr codes across years).
 *     Single-PSU strata are treated as certainty units, matching PROC SURVEYLOGISTIC in
 *     the SAS models.
 *   - The unadjusted prevalence and the predicted probabilities use the same complete-case
@@ -68,7 +69,8 @@ foreach fips of local entity_fips {
 
     use `cc', clear
     if `fips' != 0 keep if _state == `fips'
-    svyset _psu [pweight=_llcpwt], strata(_ststr) singleunit(certainty)
+    egen strata_yr = group(year_centered _ststr)
+    svyset _psu [pweight=_llcpwt], strata(strata_yr) singleunit(certainty)
 
     preserve
     collapse (mean) prev=currentsmoker [pw=_llcpwt], by(year_centered urru)

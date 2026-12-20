@@ -28,7 +28,7 @@ Step 2 builds `data/derived/brfss_2018_2025_analytic.csv`, which has one row per
 | Variable | Definition |
 |---|---|
 | `_STATE` | State FIPS code |
-| `_STSTR`, `_PSU`, `_LLCPWT` | Survey stratum, primary sampling unit and final weight, as provided by CDC |
+| `_STSTR`, `_PSU`, `_LLCPWT` | Survey stratum, primary sampling unit and final weight, as provided by CDC. `_STSTR` codes repeat across survey years, so the models use survey year by `_STSTR` as the stratum |
 | `currentsmoker` | 1 = current smoker, 0 = not a current smoker (`_RFSMOK3`); don't know/refused = missing |
 | `URRU` | 1 = rural, 0 = urban county (`_URBSTAT`) |
 | `METRO` | 1 = nonmetropolitan, 0 = metropolitan county (`_METSTAT`); not used in the models |

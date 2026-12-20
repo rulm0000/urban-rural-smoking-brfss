@@ -79,13 +79,13 @@ The outputs from the published run are in `output/` so results can be checked wi
 - **Covariates:** age group, sex, race/ethnicity and education.
 - **Analytic sample:** complete cases (`output/tables/sample_flow.csv`).
 - **Survey design:** every model uses the BRFSS final weight (`_LLCPWT`).
-  - State models: `PROC SURVEYLOGISTIC` with the stratum (`_STSTR`) and primary sampling unit (`_PSU`) provided by CDC for each survey year (Taylor-series linearization). The Fig 2 state panels use the same design in Stata (`svy`).
+  - State models: `PROC SURVEYLOGISTIC` with the BRFSS stratum and primary sampling unit (`_PSU`) (Taylor-series linearization). Because BRFSS reuses `_STSTR` codes across survey years, strata are survey year by `_STSTR`; `_PSU` already includes the survey year. The Fig 2 state panels use the same design in Stata (`svy`).
   - Nationwide models, for every nationwide result (S3 Table, Table 2, S1 Table panel 1a and Fig 2): survey-weighted generalized estimating equations with an independence working correlation and empirical standard errors clustered by state (`PROC GENMOD`; in Stata, `glm` with `vce(cluster _state)`, its variance multiplied by (G-1)/G, G = 51 states, so that it equals GENMOD's empirical variance).
 - **Multiple testing:** Benjamini-Hochberg (BH) adjusted p-values control the false discovery rate across the 43 state-specific tests, separately for each family: the urban-rural odds ratio in Models 1, 2 and 3a, and the urban-rural x year interaction in Model 3b. A state-specific result is significant when its BH-adjusted p-value is < .05.
 
 ## Archived copy
 
-Version 1.3.0 of this repository, the version that matches the revised manuscript submitted to PLOS ONE in November 2026, is archived with the analytic data file at UNC Dataverse: https://doi.org/10.15139/S3/E6VVVL (dataset version 2.0). Dataset version 1.0 at the same DOI holds the earlier version 1.1.0 of this repository (before the Benjamini-Hochberg adjustment added in version 1.2.0; see the GitHub release notes). Version 1.0.0 is also archived on Zenodo: https://doi.org/10.5281/zenodo.23018447
+Version 1.4.0 of this repository, the version that matches the second revised manuscript submitted to PLOS ONE, is archived with the analytic data file at UNC Dataverse: https://doi.org/10.15139/S3/E6VVVL (dataset version 3.0). Version 1.4.0 defines strata in the state models by survey year and BRFSS stratum (_STSTR), because BRFSS reuses stratum codes across years. Dataset version 2.0 at the same DOI holds version 1.3.0 (the first revision, November 2026), and dataset version 1.0 holds the earlier version 1.1.0 of this repository (before the Benjamini-Hochberg adjustment added in version 1.2.0; see the GitHub release notes). Version 1.0.0 is also archived on Zenodo: https://doi.org/10.5281/zenodo.23018447
 
 ## Data
 
