@@ -16,7 +16,7 @@ Figure: `output/figures/Fig1.tif`
 
 Fig 1. Differences in urban-rural cigarette smoking in US states, 2018-2025.
 
-Notes. OR = Odds Ratio. Odds of smoking were higher among rural residents in darker-colored states. States with non-significant rural to urban odds ratios or insufficient rural sample sizes (n < 50) for analysis are in light and dark grey, respectively.
+Notes. OR = Odds Ratio. Odds of smoking were higher among rural residents in darker-colored states. States with non-significant rural to urban odds ratios or insufficient rural sample sizes (n < 50) for analysis are in light and dark grey, respectively. The maps were created by the authors using the US Census Bureau 2023 cartographic boundary file for states (1:20,000,000), which is in the public domain.
 
 ## Table 2
 
@@ -72,7 +72,7 @@ Figure: `output/figures/S1_Fig.tif`
 
 In the manuscript's Supporting information list:
 
-S1 Fig. State-level smoking prevalence estimates in rural and urban counties. The maps show smoking prevalence estimates for 2018 (left panels) and 2025 (right panels) in rural (top panels) and urban (bottom panels) counties. Higher prevalence is indicated by red and lower prevalence by green. State estimates are excluded (grey) if the unweighted sample size was less than 50, the relative standard error was greater than 30%, or the state was not included in the BRFSS data for that year.
+S1 Fig. State-level smoking prevalence estimates in rural and urban counties. The maps show smoking prevalence estimates for 2018 (left panels) and 2025 (right panels) in rural (top panels) and urban (bottom panels) counties. Higher prevalence is indicated by red and lower prevalence by green. State estimates are excluded (grey) if the unweighted sample size was less than 50, the relative standard error was greater than 30%, or the state was not included in the BRFSS data for that year. The maps were created by the authors using the US Census Bureau 2023 cartographic boundary file for states (1:20,000,000), which is in the public domain.
 
 ## S3 Table
 
@@ -87,3 +87,17 @@ Note. For nationwide analyses, we used generalized estimating equations with sta
 In the manuscript's Supporting information list:
 
 S3 Table. Odds ratios for the urban-rural variable in the nationwide and state-specific logistic regression models.
+
+## S4 Table
+
+Table body: `S4_Table_excluded.csv` (written by `code/03_descriptives.py`)
+
+In the supplement file:
+
+S4 Table. Characteristics of the nationwide analytic sample and of respondents excluded for missing or “don’t know” responses, BRFSS 2018-2025
+
+Note. The analytic sample is the nationwide complete-case sample described in Table 1. Excluded respondents had a missing, “don’t know,” or refused response for current smoking status, urban-rural county status, sex, race/ethnicity, or education; they include all 59,738 respondents in US territories, which have no NCHS urban-rural classification. Sample sizes are unweighted, with weighted percentages in parentheses. Weighted percentages use the BRFSS final weight divided by 8 (pooled survey years) and are computed within each column, except in the first row, where they are of all respondents. Smoking prevalence is weighted; among excluded respondents it uses only those with a known smoking status.
+
+In the manuscript's Supporting information list:
+
+S4 Table. Characteristics of the nationwide analytic sample and of respondents excluded for missing or “don’t know” responses, BRFSS 2018-2025. Sample sizes are unweighted, with weighted percentages in parentheses, and smoking prevalence estimates are weighted.

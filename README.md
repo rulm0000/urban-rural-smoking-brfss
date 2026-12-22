@@ -41,7 +41,7 @@ A full run takes about 3 hours on a laptop (not counting the BRFSS download), mo
 |---|---|---|
 | 1 | `code/01_download_brfss.py` | BRFSS 2018-2025 files, verified by checksum |
 | 2 | `code/02_build_analytic_file.py` | `data/derived/brfss_2018_2025_analytic.csv` (or unpacks it from the archived copy) |
-| 3 | `code/03_descriptives.py` | Table 1, S2 Table, sample flow and state-by-year counts (`sample_flow.csv`, `state_by_year.csv`) |
+| 3 | `code/03_descriptives.py` | Table 1, S2 Table, S4 Table (included and excluded respondents), sample flow and state-by-year counts (`sample_flow.csv`, `state_by_year.csv`) |
 | 4 | `code/04_import_analytic_file.sas` | SAS copy of the analytic file |
 | 5 | `code/05_state_models.sas` | Survey logistic models for the 43 states (Models 1, 2, 3a, 3b); the nationwide fit is not reported (every nationwide result comes from step 6) |
 | 6 | `code/06_nationwide_gee.sas`, then `code/06b_nationwide_gee.do` | Nationwide survey-weighted GEE models, clustered by state, for every nationwide result. First SAS: Models 1, 2, 3a and 3b (S3 Table). Then Stata: the urban and rural annual ORs and the interaction from Model 3b (Table 2), Model 3b + year squared + rural x year squared (S1 Table, panel 1a) and the nationwide predicted probabilities for Fig 2 (`nationwide_gee_slopes.csv`, `nationwide_gee_quadratic.csv`, `fig2_nationwide_gee.csv`) |
@@ -85,7 +85,7 @@ The outputs from the published run are in `output/` so results can be checked wi
 
 ## Archived copy
 
-Version 1.4.0 of this repository, the version that matches the second revised manuscript submitted to PLOS ONE, is archived with the analytic data file at UNC Dataverse: https://doi.org/10.15139/S3/E6VVVL (dataset version 3.0). Version 1.4.0 defines strata in the state models by survey year and BRFSS stratum (_STSTR), because BRFSS reuses stratum codes across years. Dataset version 2.0 at the same DOI holds version 1.3.0 (the first revision, November 2026), and dataset version 1.0 holds the earlier version 1.1.0 of this repository (before the Benjamini-Hochberg adjustment added in version 1.2.0; see the GitHub release notes). Version 1.0.0 is also archived on Zenodo: https://doi.org/10.5281/zenodo.23018447
+Version 1.5.0 of this repository, the version that matches the second revised manuscript submitted to PLOS ONE, is archived with the analytic data file at UNC Dataverse: https://doi.org/10.15139/S3/E6VVVL (dataset version 4.0). Version 1.5.0 adds S4 Table, which compares included and excluded respondents. Version 1.4.0 (dataset version 3.0) defines strata in the state models by survey year and BRFSS stratum (_STSTR), because BRFSS reuses stratum codes across years. Dataset version 2.0 at the same DOI holds version 1.3.0 (the first revision, November 2026), and dataset version 1.0 holds the earlier version 1.1.0 of this repository (before the Benjamini-Hochberg adjustment added in version 1.2.0; see the GitHub release notes). Version 1.0.0 is also archived on Zenodo: https://doi.org/10.5281/zenodo.23018447
 
 ## Data
 

@@ -16,11 +16,11 @@ identifiers:
     description: Version 1.0.0
   - type: doi
     value: 10.15139/S3/E6VVVL
-    description: Version 1.4.0, UNC Dataverse (dataset version 3.0)
+    description: Version 1.5.0, UNC Dataverse (dataset version 4.0)
 repository-code: "https://github.com/rulm0000/urban-rural-smoking-brfss"
 license: MIT
-version: 1.4.0
-date-released: 2026-12-20
+version: 1.5.0
+date-released: 2026-12-21
 keywords:
   - BRFSS
   - smoking

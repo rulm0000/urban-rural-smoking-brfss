@@ -9,6 +9,10 @@ Outputs (output/tables/):
   S2_Table_state_prevalence.csv             S2 Table: rural and urban smoking prevalence by
                                             state, 2018 and 2025, with 95% CIs and rural:urban
                                             ratios
+  S4_Table_excluded.csv                     S4 Table: characteristics of the analytic sample and of
+                                            excluded respondents, unweighted n (weighted %) and
+                                            weighted smoking prevalence
+  S4_Table_excluded_values.csv              the same numbers unrounded
   sample_flow.csv                           exclusion steps from all respondents to the
                                             analytic samples (supporting file)
   state_by_year.csv                         analytic-sample size by state and survey year
@@ -200,6 +204,85 @@ def s2_and_state_by_year(cc):
     print(t.head(5).to_string(index=False))
 
 
+# --------------------------------------------------------------------------- S4 Table
+def s4_excluded(df, cc):
+    """S4 Table: Table 1 characteristics for the nationwide analytic sample (complete cases)
+    and for respondents excluded for a missing, don't know, or refused response (including
+    US territories, which have no urban-rural classification). Each cell is unweighted n
+    (weighted %); smoking prevalence is weighted and, among excluded respondents, uses only
+    those with a known smoking status. Weights are _LLCPWT / 8, as in Table 1."""
+    df = df.copy()
+    df["w"] = df["_LLCPWT"] / len(YEARS)
+    df["group"] = "Excluded"
+    df.loc[cc.index, "group"] = "Analytic sample"
+    maps = {
+        "County": ("URRU", {0: "Urban", 1: "Rural"}),
+        "Age in years": ("_AGE_G", {1: "18-24", 2: "25-34", 3: "35-44", 4: "45-54",
+                                    5: "55-64", 6: "65 or older"}),
+        "Sex": ("SEXVAR", {2: "Female", 1: "Male"}),
+        "Race/ethnicity": ("_RACEGR3", {1: "Non-Hispanic White", 2: "Non-Hispanic Black",
+                                        3: "Non-Hispanic Other", 4: "Non-Hispanic Multiracial",
+                                        5: "Hispanic"}),
+        "Education": ("_EDUCAG", {1: "Did not graduate high school", 2: "Graduated high school",
+                                  3: "Attended college or technical school",
+                                  4: "Graduated from college or technical school"}),
+        "Survey year": ("year_centered", {y - 2020: str(y) for y in YEARS}),
+    }
+    missing_lab = "Missing, don't know, or refused"
+    total_w = df["w"].sum()
+    rows = []
+
+    def cell(g, W):
+        known = g[g["currentsmoker"].notna()]
+        kw = known["w"].sum()
+        return {"n": len(g), "pct": 100 * g["w"].sum() / W if W else np.nan,
+                "prev": 100 * (known["w"] * known["currentsmoker"]).sum() / kw if kw else np.nan}
+
+    r = {"Variable": "All respondents", "Category": ""}
+    for grp in ("Analytic sample", "Excluded"):
+        g = df[df.group == grp]
+        c = cell(g, total_w)
+        r.update({f"{grp} n": c["n"], f"{grp} %": c["pct"], f"{grp} prevalence": c["prev"]})
+    rows.append(r)
+    sm = {"Variable": "Current smoking status", "Category": missing_lab}
+    for grp in ("Analytic sample", "Excluded"):
+        g = df[df.group == grp]
+        m = g[g["currentsmoker"].isna()]
+        sm.update({f"{grp} n": len(m), f"{grp} %": 100 * m["w"].sum() / g["w"].sum(),
+                   f"{grp} prevalence": np.nan})
+    rows.append(sm)
+    for var, (col, lab) in maps.items():
+        levels = list(lab.items()) + [(None, missing_lab)]
+        for code, name in levels:
+            r = {"Variable": var, "Category": name}
+            for grp in ("Analytic sample", "Excluded"):
+                g = df[df.group == grp]
+                sel = g[col].isna() if code is None else (g[col] == code)
+                c = cell(g[sel], g["w"].sum())
+                r.update({f"{grp} n": c["n"], f"{grp} %": c["pct"], f"{grp} prevalence": c["prev"]})
+            if code is None and r["Analytic sample n"] == 0 and r["Excluded n"] == 0:
+                continue
+            rows.append(r)
+    t = pd.DataFrame(rows)
+    t.round(4).to_csv(os.path.join(TABLES_DIR, "S4_Table_excluded_values.csv"), index=False)
+
+    def f_n(n, p):
+        return "{:,} ({:.1f}%)".format(int(n), p) if n else "0"
+
+    def f_p(p):
+        return "" if pd.isna(p) else "{:.1f}%".format(p)
+
+    out = pd.DataFrame({
+        "Variable": t["Variable"], "Category": t["Category"],
+        "Analytic sample: n (weighted %)": [f_n(n, p) for n, p in zip(t["Analytic sample n"], t["Analytic sample %"])],
+        "Analytic sample: smoking prevalence": [f_p(p) for p in t["Analytic sample prevalence"]],
+        "Excluded: n (weighted %)": [f_n(n, p) for n, p in zip(t["Excluded n"], t["Excluded %"])],
+        "Excluded: smoking prevalence": [f_p(p) for p in t["Excluded prevalence"]],
+    })
+    out.to_csv(os.path.join(TABLES_DIR, "S4_Table_excluded.csv"), index=False, encoding="utf-8-sig")
+    print(out.to_string(index=False))
+
+
 def main():
     ensure_dirs()
     df = pd.read_csv(ANALYTIC_CSV)
@@ -207,6 +290,7 @@ def main():
     table1(cc, len(df))
     sample_flow(df)
     s2_and_state_by_year(cc)
+    s4_excluded(df, cc)
     print("wrote tables to", TABLES_DIR)
 
 

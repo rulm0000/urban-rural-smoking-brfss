@@ -34,7 +34,7 @@ Outputs (output/tables/):
   S1_Table_B_state_quadratic.csv      S1 Table, panel 1b: states (of 43) whose quadratic year
                                       term has a BH-adjusted p-value < .05
   results_counts.txt                  the "X of 43 states" counts quoted in the Results
-  table_captions.md                   titles, notes and captions of Tables 1-2, S1-S3 Tables,
+  table_captions.md                   titles, notes and captions of Tables 1-2, S1-S4 Tables,
                                       Fig 1, Fig 2 and S1 Fig as they read in the manuscript
 Outputs (output/models/):
   state_or_summary.csv                input for Fig 1 (OR, P and BH-adjusted p-value per model
@@ -392,7 +392,8 @@ CAPTIONS = [
     ("Notes. OR = Odds Ratio. Odds of smoking were higher among rural residents in "
      "darker-colored states. States with non-significant rural to urban odds ratios or "
      "insufficient rural sample sizes (n < 50) for analysis are in light and dark grey, "
-     "respectively."),
+     "respectively. The maps were created by the authors using the US Census Bureau 2023 "
+     "cartographic boundary file for states (1:20,000,000), which is in the public domain."),
     "## Table 2",
     "Table body: `Table2_trends_and_interaction.csv`",
     "Table 2. Linear time trends in current smoking among urban and rural groups (Model 3b)",
@@ -447,7 +448,9 @@ CAPTIONS = [
      "rural (top panels) and urban (bottom panels) counties. Higher prevalence is indicated by "
      "red and lower prevalence by green. State estimates are excluded (grey) if the unweighted "
      "sample size was less than 50, the relative standard error was greater than 30%, or the "
-     "state was not included in the BRFSS data for that year."),
+     "state was not included in the BRFSS data for that year. The maps were created by the "
+     "authors using the US Census Bureau 2023 cartographic boundary file for states "
+     "(1:20,000,000), which is in the public domain."),
     "## S3 Table",
     ("Table body: `S3_Table_urban_rural_ORs.csv` (an OR and its 95% CI are bold when the "
      "matching \"Model N BH-adjusted p-value < .05\" column is Yes)"),
@@ -462,6 +465,24 @@ CAPTIONS = [
     "In the manuscript's Supporting information list:",
     ("S3 Table. Odds ratios for the urban-rural variable in the nationwide and state-specific "
      "logistic regression models."),
+    "## S4 Table",
+    "Table body: `S4_Table_excluded.csv` (written by `code/03_descriptives.py`)",
+    "In the supplement file:",
+    ("S4 Table. Characteristics of the nationwide analytic sample and of respondents excluded "
+     "for missing or “don’t know” responses, BRFSS 2018-2025"),
+    ("Note. The analytic sample is the nationwide complete-case sample described in Table 1. "
+     "Excluded respondents had a missing, “don’t know,” or refused response for current smoking "
+     "status, urban-rural county status, sex, race/ethnicity, or education; they include all "
+     "59,738 respondents in US territories, which have no NCHS urban-rural classification. "
+     "Sample sizes are unweighted, with weighted percentages in parentheses. Weighted "
+     "percentages use the BRFSS final weight divided by 8 (pooled survey years) and are computed "
+     "within each column, except in the first row, where they are of all respondents. Smoking "
+     "prevalence is weighted; among excluded respondents it uses only those with a known smoking "
+     "status."),
+    "In the manuscript's Supporting information list:",
+    ("S4 Table. Characteristics of the nationwide analytic sample and of respondents excluded "
+     "for missing or “don’t know” responses, BRFSS 2018-2025. Sample sizes are unweighted, with "
+     "weighted percentages in parentheses, and smoking prevalence estimates are weighted."),
 ]
 
 
